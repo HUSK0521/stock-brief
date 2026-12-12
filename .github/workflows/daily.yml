@@ -38,16 +38,16 @@ jobs:
       - name: 產生早報站
         run: python build_site.py
 
+      # 訊號驗證：失敗不該擋住網站更新，所以允許失敗；要在 TradeLab 之前跑，網頁才會包到今天的結果
+      - name: 重算訊號驗證
+        continue-on-error: true
+        run: python validate.py
+
       - name: 產生 TradeLab 資料
         run: python export_tradelab.py
 
       - name: 組裝 TradeLab
         run: python build_tradelab.py
-
-      # 訊號驗證：失敗不該擋住網站更新，所以允許失敗
-      - name: 重算訊號驗證
-        continue-on-error: true
-        run: python validate.py
 
       # 2026-09 到 12 月 TradeLab 的日期寫死,排程每天都綠燈、資料卻沒動 → 停住就要亮紅燈
       - name: 檢查資料沒有停住、產業有分出來
@@ -55,14 +55,15 @@ jobs:
           python - <<'PY'
           import json
           from datetime import date
-          for f in ("docs/meta.json", "docs/tradelab.json"):
-              d = json.load(open(f, encoding="utf-8"))["asof"]
+          for f, k in (("docs/tradelab.json", "asof"), ("validation.json", "to")):
+              d = json.load(open(f, encoding="utf-8"))[k]
               age = (date.today() - date.fromisoformat(d)).days
               print(f, d, age, "天前")
               assert age <= 14, f"{f} 的資料停在 {d}"
-          n = len(json.load(open("docs/tradelab.json", encoding="utf-8"))["industries"])
-          print("產業", n)
-          assert n >= 15, f"產業只有 {n} 類"
+          s = json.load(open("docs/tradelab.json", encoding="utf-8"))["stocks"]
+          n = sum(x["ind"] == "其他" for x in s.values()) / len(s)
+          print(f"產業沒分出來 {n:.0%}")
+          assert n <= 0.1, f"{n:.0%} 的股票沒有產業"   # 正常 2%；上市或上櫃有一邊抓不到會 ≥ 24%
           PY
 
       - name: 提交結果

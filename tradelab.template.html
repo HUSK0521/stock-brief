@@ -1137,7 +1137,7 @@ P.portfolio=function(){
      +Object.keys(byInd).sort(function(a,b){return byInd[b]-byInd[a];}).map(function(k){
         return kv(k,n2(byInd[k]/mv*100,1)+"%","");}).join("")
      +'<p class="note" style="margin-top:12px">Beta、Volatility、Drawdown 需要較長的持有期間資料才有意義，'
-     +'目前面板只有 68 個交易日，先不計算。</p></div></div></div>'
+     +'目前面板只有 '+(VAL.days||0)+' 個交易日，先不計算。</p></div></div></div>'
     :'<div class="card"><div class="es">'
      +'<h3>輸入你的持倉，就能看到真實損益</h3>'
      +'<p>總市值、總損益、今日損益與產業配置，全部用 '+D.asof+' 的<b>真實收盤價</b>計算，'
@@ -1302,7 +1302,7 @@ P.backtest=function(){
       +(r.excess>0?"var(--up)":"var(--down)")+'"></i></div></td></tr>';}).join("")
    +'</tbody></table></div></div>'
    +'<div class="card"><div class="ch"><h3>這份數字的限制</h3></div><div class="cb"><ul class="note" style="padding-left:18px">'
-   +['只有 '+(VAL.days||0)+' 個交易日，且期間大盤是上漲的，樣本嚴重不足。',
+   +['只有 '+(VAL.days||0)+' 個交易日，樣本嚴重不足。',
      '沒有扣手續費與交易稅（來回約 0.44%），實際執行會比表上差。',
      '同一檔股票在相鄰幾天可能重複觸發，樣本不獨立，會高估顯著性。',
      '這不是回測——沒有部位管理、沒有停損，只是條件發生後的平均走勢。',

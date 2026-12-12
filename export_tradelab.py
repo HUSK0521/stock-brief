@@ -11,7 +11,6 @@ from datetime import datetime
 
 import numpy as np
 import pandas as pd
-import requests
 
 import market
 import taifex
@@ -133,28 +132,6 @@ def panel_ohlc(panel, codes, n=70):
                               round(r.close, 2), int(r.volume / 1000)]
                              for r in g.itertuples()]]
     return dates, out
-
-
-def fetch_ohlc(codes):
-    """精選個股的 OHLC（畫 K 線用）。面板只存收盤價，這裡另外跟 FinMind 拿。"""
-    tok = os.environ.get("FINMIND_TOKEN")
-    if not tok:
-        return {}
-    out = {}
-    for c in codes:
-        try:
-            r = requests.get("https://api.finmindtrade.com/api/v4/data", timeout=40,
-                             params={"dataset": "TaiwanStockPrice", "data_id": c,
-                                     "start_date": "2026-05-01", "token": tok}).json()
-        except Exception:
-            continue
-        d = r.get("data") or []
-        if not d:
-            continue
-        out[c] = [{"d": x["date"], "o": x["open"], "h": x["max"],
-                   "l": x["min"], "c": x["close"], "v": x["Trading_Volume"]}
-                  for x in d][-70:]
-    return out
 
 
 WIN_R = 20
