@@ -52,6 +52,19 @@ jobs:
         continue-on-error: true
         run: python validate.py
 
+      # 2026-09 到 12 月 TradeLab 的日期寫死,排程每天都綠燈、資料卻沒動 → 停住就要亮紅燈
+      - name: 檢查資料日期沒有停住
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import date
+          for f in ("docs/meta.json", "docs/tradelab.json"):
+              d = json.load(open(f, encoding="utf-8"))["asof"]
+              age = (date.today() - date.fromisoformat(d)).days
+              print(f, d, age, "天前")
+              assert age <= 14, f"{f} 的資料停在 {d}"
+          PY
+
       - name: 提交結果
         run: |
           git config user.name  "github-actions[bot]"
