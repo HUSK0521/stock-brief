@@ -6,7 +6,7 @@
 
 **[打開 TradeLab](https://husk0521.github.io/stock-brief/tradelab.html)** · **[打開早報](https://husk0521.github.io/stock-brief/)**
 
-[![TradeLab 市場總覽畫面](assets/tradelab.webp)](https://husk0521.github.io/stock-brief/tradelab.html)
+[![TradeLab 熱力圖：面積是成交金額，顏色是漲跌，依產業分群](assets/tradelab.webp)](https://husk0521.github.io/stock-brief/tradelab.html)
 
 ## 怎麼運作
 
@@ -29,7 +29,7 @@
 
 **訊號好不好用，直接寫在網站上。** `validate.py` 每天重算訊號之後的實際走勢並公布。樣本只有約 65 個交易日，所以只當參考，不當證據。
 
-**綠燈不代表有更新。** 2026-09 到 12 月，TradeLab 的日期在程式裡寫死了，排程每天都成功、資料卻停在 9 月 4 日。修好之後加了一道檢查：資料停超過 14 天，排程就會失敗。
+**綠燈不代表有更新。** 2026-09 到 12 月，TradeLab 的日期在程式裡寫死了，排程每天都成功、資料卻停在 9 月 4 日。產業分類也一樣：少了金鑰就默默把全部股票歸到「其他」。兩個都修好之後加了檢查：資料停超過 14 天、或產業少於 15 類，排程就會失敗。
 
 ## 訊號規則
 
