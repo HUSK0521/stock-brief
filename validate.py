@@ -10,6 +10,8 @@
 不能當成統計證據。這一點會直接印在輸出裡，不藏。
 """
 import argparse, json, sys
+from datetime import datetime
+
 import numpy as np
 import pandas as pd
 
@@ -22,7 +24,7 @@ WIN = bs.WIN
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=70)
-    ap.add_argument("--date", default="2026-09-04")
+    ap.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"))
     ap.add_argument("--json", default="validation.json", help="把結果寫成 JSON 給前端用")
     args = ap.parse_args()
 
