@@ -254,7 +254,7 @@ def load_validation():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default="2026-09-04")
+    ap.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"))
     ap.add_argument("--top", type=int, default=400)
     ap.add_argument("--days", type=int, default=70)
     ap.add_argument("--idx-days", type=int, default=180,
