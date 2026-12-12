@@ -282,25 +282,13 @@ def main():
     df = bs.compute(panel, asof)
     print(f"  {len(df):,} 檔", file=sys.stderr)
 
-    # 產業分類
-    industry = {}
-    tok = os.environ.get("FINMIND_TOKEN")
-    if tok:
-        try:
-            info = pd.DataFrame(requests.get(
-                "https://api.finmindtrade.com/api/v4/data", timeout=60,
-                params={"dataset": "TaiwanStockInfo", "token": tok}).json().get("data") or [])
-            if not info.empty:
-                industry = (info.drop_duplicates("stock_id")
-                            .set_index("stock_id")["industry_category"].to_dict())
-        except Exception as e:
-            print(f"  產業分類抓取失敗: {e}", file=sys.stderr)
+    industry = market.industries()
 
     # Signal Score：把幾個面向壓成 0-100，給 Scanner 排序用
     px = bs._pivot(panel["price"], "close")
     ret20 = (px.iloc[-1] / px.shift(20).iloc[-1] - 1) * 100
     df["ret20"] = ret20.reindex(df.index)
-    df["industry"] = pd.Series({c: industry.get(c, "") for c in df.index})
+    df["industry"] = pd.Series({c: industry.get(c, "ETF" if c.startswith("00") else "") for c in df.index})
     rs = df["ret20"].rank(pct=True) * 100          # 相對強弱
     fl = df["fz"].rank(pct=True) * 100             # 法人流向
     vr = df["volRatio"].rank(pct=True) * 100       # 相對量能

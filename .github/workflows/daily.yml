@@ -35,13 +35,10 @@ jobs:
           restore-keys: mkt-
 
       # 證交所 / 櫃買 / 期交所都是公開端點，不需要金鑰。
-      # FINMIND_TOKEN 只用在產業分類，沒設也能跑（產業會顯示「其他」）。
       - name: 產生早報站
         run: python build_site.py
 
       - name: 產生 TradeLab 資料
-        env:
-          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
         run: python export_tradelab.py
 
       - name: 組裝 TradeLab
@@ -53,7 +50,7 @@ jobs:
         run: python validate.py
 
       # 2026-09 到 12 月 TradeLab 的日期寫死,排程每天都綠燈、資料卻沒動 → 停住就要亮紅燈
-      - name: 檢查資料日期沒有停住
+      - name: 檢查資料沒有停住、產業有分出來
         run: |
           python - <<'PY'
           import json
@@ -63,6 +60,9 @@ jobs:
               age = (date.today() - date.fromisoformat(d)).days
               print(f, d, age, "天前")
               assert age <= 14, f"{f} 的資料停在 {d}"
+          n = len(json.load(open("docs/tradelab.json", encoding="utf-8"))["industries"])
+          print("產業", n)
+          assert n >= 15, f"產業只有 {n} 類"
           PY
 
       - name: 提交結果
