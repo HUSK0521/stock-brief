@@ -221,6 +221,29 @@ def _twse_index(date):
     return pd.DataFrame([rec]) if "index" in rec else pd.DataFrame()
 
 
+# 證交所的產業別代碼（上市、上櫃共用）
+INDUSTRY = {
+    "01": "水泥", "02": "食品", "03": "塑膠", "04": "紡織纖維", "05": "電機機械", "06": "電器電纜", "08": "玻璃陶瓷", "09": "造紙",
+    "10": "鋼鐵", "11": "橡膠", "12": "汽車", "14": "建材營造", "15": "航運", "16": "觀光餐旅", "17": "金融保險", "18": "貿易百貨",
+    "20": "其他", "21": "化學", "22": "生技醫療", "23": "油電燃氣", "24": "半導體", "25": "電腦週邊", "26": "光電", "27": "通信網路",
+    "28": "電子零組件", "29": "電子通路", "30": "資訊服務", "31": "其他電子", "32": "文化創意", "33": "農業科技", "35": "綠能環保",
+    "36": "數位雲端", "37": "運動休閒", "38": "居家生活", "91": "存託憑證",
+}
+
+
+def industries():
+    """代號 → 產業（證交所 / 櫃買中心公司基本資料，不需要金鑰）。"""
+    out = {}
+    for url, code, ind in (
+            ("https://openapi.twse.com.tw/v1/opendata/t187ap03_L", "公司代號", "產業別"),
+            ("https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O", "SecuritiesCompanyCode", "SecuritiesIndustryCode")):
+        for r in _get_json(url, {}) or []:
+            out[str(r[code]).strip()] = INDUSTRY.get(str(r[ind]).strip(), "其他")
+    if len(out) < 1500:
+        print(f"  產業分類只抓到 {len(out)} 檔，其餘會顯示「其他」", file=sys.stderr)
+    return out
+
+
 def index_history(end_date, days=70, verbose=False):
     rows = []
     for i, d in enumerate(trading_days(end_date, days), 1):
