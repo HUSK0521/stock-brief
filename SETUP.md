@@ -27,7 +27,8 @@ Source 選 **Deploy from a branch**,Branch 選 **main**,資料夾選 **/docs** �
 一兩分鐘後網址會是:
 
 ```
-https://你的帳號.github.io/stock-brief/
+https://你的帳號.github.io/stock-brief/            ← TradeLab
+https://你的帳號.github.io/stock-brief/brief.html  ← 早報
 ```
 
 ### 3. 允許 Actions 寫回 repo
@@ -50,7 +51,7 @@ AdSense 需要你自己擁有的網域。
 設定完就不用管了:
 
 - 每個交易日台北時間 **17:00**(收盤與三大法人資料都已公布)自動執行
-- 抓當天資料 → 重算全市場訊號 → 更新 `docs/index.html` → 自動提交
+- 抓當天資料 → 重算全市場訊號 → 更新 `docs/index.html`（TradeLab）與 `docs/brief.html`（早報） → 自動提交
 - GitHub Pages 偵測到變更會自動重新部署
 - **不需要你的電腦開著,不需要 Claude**
 

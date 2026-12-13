@@ -4,9 +4,9 @@
 
 每個交易日收盤後，自動掃描全台股 2,300 多檔，算出法人、融資、量能的異常，產生兩個網頁。不需要伺服器，也不需要有人按。
 
-**[打開 TradeLab](https://husk0521.github.io/stock-brief/tradelab.html)** · **[打開早報](https://husk0521.github.io/stock-brief/)**
+**[打開 TradeLab](https://husk0521.github.io/stock-brief/)** · **[打開早報](https://husk0521.github.io/stock-brief/brief.html)**
 
-[![TradeLab 熱力圖：面積是成交金額，顏色是漲跌，依產業分群](assets/tradelab.webp)](https://husk0521.github.io/stock-brief/tradelab.html)
+[![TradeLab 熱力圖：面積是成交金額，顏色是漲跌，依產業分群](assets/tradelab.webp)](https://husk0521.github.io/stock-brief/)
 
 ## 怎麼運作
 

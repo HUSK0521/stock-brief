@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""產生全市場早報網站 -> docs/index.html
+"""產生全市場早報網站 -> docs/brief.html（首頁是 TradeLab）
 
     python build_site.py [--date YYYY-MM-DD] [--days 70]
 
@@ -15,7 +15,7 @@ import pandas as pd
 import market
 
 TEMPLATE = "site.template.html"
-OUT = os.path.join("docs", "index.html")
+OUT = os.path.join("docs", "brief.html")
 WIN = 20             # z 分數的回看天數
 MIN_DAYS = 25        # 樣本不足這個天數的股票不給訊號
 MIN_TURNOVER = 1e7   # 20 日成交金額中位數低於 1,000 萬的不給訊號（流動性太差）

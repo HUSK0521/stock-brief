@@ -9,6 +9,15 @@ TEMPLATE = "tradelab.template.html"
 DATA = "tradelab.json"
 OUT = "tradelab.html"
 DOCS = "docs"
+HOME = "index.html"   # 自架站首頁就是 TradeLab；早報在 brief.html
+
+# 早報只有自架站有，連結只注入 docs/ 那份（artifact 版沒有 brief.html）
+BRIEF_LINK = '<nav><a href="brief.html">台股訊號早報 ↗</a></nav>'
+# 舊網址 tradelab.html 可能被貼在別處：轉到首頁，保留 #分頁
+REDIRECT = ('<!doctype html><meta charset="utf-8"><title>TradeLab</title>'
+            '<link rel="canonical" href="./"><meta http-equiv="refresh" content="0; url=./">'
+            '<script>location.replace("./"+location.hash)</script>'
+            '<a href="./">TradeLab 已搬到首頁</a>\n')
 
 # 自架站用的分頁圖標。artifact 版的圖標是發布時另外指定的，
 # 所以只注入到 docs/ 那份，避免覆蓋掉它。
@@ -34,8 +43,13 @@ def main():
     os.makedirs(DOCS, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
+    site = html.replace('<nav id="nav"></nav>', '<nav id="nav"></nav>' + BRIEF_LINK, 1)
+    if BRIEF_LINK not in site:
+        sys.exit("早報連結注入失敗")
+    with open(os.path.join(DOCS, HOME), "w", encoding="utf-8") as f:
+        f.write(FAVICON + "\n" + site)
     with open(os.path.join(DOCS, OUT), "w", encoding="utf-8") as f:
-        f.write(FAVICON + "\n" + html)
+        f.write(REDIRECT)
     shutil.copy(DATA, os.path.join(DOCS, DATA))
 
     # 前端每分鐘輪詢這個小檔判斷有沒有更新，有變才去抓 1MB 的主檔
