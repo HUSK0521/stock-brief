@@ -67,6 +67,7 @@ jobs:
           PY
 
       - name: 提交結果
+        id: commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -76,10 +77,12 @@ jobs:
           else
             git commit -m "更新 $(TZ=Asia/Taipei date +%Y-%m-%d)"
             git push
+            echo "changed=1" >> "$GITHUB_OUTPUT"
           fi
 
-      # 推播失敗不影響網站更新，所以放最後且允許失敗
+      # 推播失敗不影響網站更新，所以放最後且允許失敗；內容沒變（例如手動重跑）就不推，免得重複通知
       - name: 推播通知
+        if: steps.commit.outputs.changed == '1'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
